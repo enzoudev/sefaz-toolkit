@@ -1,0 +1,58 @@
+{
+  "name": "sefaz-toolkit",
+  "version": "0.1.0",
+  "description": "Cliente Node.js/TypeScript para os web services da SEFAZ e a API do ADN: distribuição de NF-e, CT-e e NFS-e, manifestação do destinatário e consultas, com certificado A1.",
+  "keywords": [
+    "sefaz",
+    "nfe",
+    "cte",
+    "nfse",
+    "dfe",
+    "distribuicao-dfe",
+    "manifestacao",
+    "adn",
+    "certificado-a1"
+  ],
+  "license": "MIT",
+  "author": "enzoudev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzoudev/sefaz-toolkit.git"
+  },
+  "homepage": "https://github.com/enzoudev/sefaz-toolkit#readme",
+  "bugs": {
+    "url": "https://github.com/enzoudev/sefaz-toolkit/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "node-forge": "^1.4.5",
+    "xml-crypto": "^6.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/node-forge": "^1.3.14",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

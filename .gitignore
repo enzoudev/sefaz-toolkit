@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+*.pfx
+*.p12
+*.pem
+.env

@@ -66,7 +66,13 @@ export async function callSoap(
   // Alguns servidores devolvem o XML de negócio escapado como texto dentro do Result
   if (result === undefined) {
     const embedded = Object.values(doc).flatMap((v) => collectStrings(v)).find((s) => s.includes(`<${resultTag}`))
-    if (embedded) result = findNode(parseXml(embedded), resultTag)
+    if (embedded) {
+      try {
+        result = findNode(parseXml(embedded), resultTag)
+      } catch {
+        throw new ResponseFormatError('XML embutido inválido na resposta SOAP', embedded.slice(0, 2000))
+      }
+    }
   }
   if (result === undefined || typeof result !== 'object') {
     if (response.statusCode >= 400) throw httpError(url, response)

@@ -41,7 +41,7 @@ describe('chave de acesso', () => {
   })
 
   it('aceita chave com CNPJ alfanumérico do emitente', () => {
-    const key = makeKey('2626121' + '2ABC34501DE35' + '55001000000001100000001')
+    const key = makeKey('262612' + '12ABC34501DE35' + '55001000000001100000001')
     expect(isValidAccessKey(key)).toBe(true)
     expect(parseAccessKey(key).issuer).toBe('12ABC34501DE35')
   })

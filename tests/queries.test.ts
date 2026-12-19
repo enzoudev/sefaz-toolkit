@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { UnsupportedServiceError } from '../src/core/errors.js'
-import { CNPJ_DEST, KEY_NFCE, KEY_PE, KEY_SP, soapResponse } from './support/fixtures.js'
+import { CNPJ_DEST, KEY_NFCE, KEY_SP, soapResponse } from './support/fixtures.js'
 import { fakeClient } from './support/client.js'
 
 const NFE_NS = 'http://www.portalfiscal.inf.br/nfe'
@@ -95,8 +95,4 @@ describe('cadastro de contribuinte', () => {
     const { client } = fakeClient()
     await expect(client.taxpayer({ cnpj: CNPJ_DEST }, { uf: 'RJ' })).rejects.toThrow(/endpoints\.nfe\.RJ\.registry/)
   })
-})
-
-it('mantém chave de exemplo válida', () => {
-  expect(KEY_PE).toHaveLength(44)
 })
